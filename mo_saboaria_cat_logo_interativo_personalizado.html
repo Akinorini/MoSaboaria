@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MO Saboaria — Catálogo Interativo Personalizado</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (editorial) + Inter (UI limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F7F4EE",
+            creamCard: "#FDFBF7",
+            terracotta: "#C85A32",
+            terracottaDark: "#A84623",
+            bronze: "#A66E38",
+            charcoal: "#232323",
+            sage: "#6F836A"
+          },
+          fontFamily: {
+            serifEditorial: ['"Cormorant Garamond"', "Georgia", "serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            editorial: "0 12px 32px -12px rgba(35, 35, 35, 0.14)",
+            cardSoft: "0 6px 18px -6px rgba(166, 110, 56, 0.18)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EE;
+      color: #232323;
+      font-family: "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .catalog-viewport {
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .catalog-track {
+      display: flex;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .catalog-slide {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
+    .gold-border-subtle {
+      border: 1px solid rgba(166, 110, 56, 0.28);
+    }
+
+    @keyframes modalFadeScale {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-detail {
+      animation: modalFadeScale 0.24s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-charcoal selection:bg-terracotta selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- CABEÇALHO EDITORIAL COM LOGO MO SABOARIA & BOTÕES DE AÇÃO             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-bronze/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Marca MO Saboaria — Logotipo original em arco dourado -->
+      <button
+        type="button"
+        onclick="goToPage(0)"
+        class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0"
+        aria-label="Voltar ao início do catálogo MO Saboaria"
+      >
+        <div class="w-12 h-11 sm:w-14 sm:h-12 rounded-2xl bg-creamCard gold-border-subtle flex items-center justify-center shadow-cardSoft group-hover:scale-105 transition">
+          <svg viewBox="0 0 180 128" class="w-11 h-10 sm:w-12 sm:h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="moGoldGrad" x1="20" y1="15" x2="160" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D9A05B" />
+                <stop offset="50%" stop-color="#B87A3D" />
+                <stop offset="100%" stop-color="#8F5826" />
+              </linearGradient>
+            </defs>
+            <path d="M90 12C86 20 86 28 90 34C94 28 94 20 90 12Z" stroke="url(#moGoldGrad)" stroke-width="2.4" fill="none"/>
+            <path d="M78 18C76 25 79 31 85 35C85 28 82 22 78 18Z" stroke="url(#moGoldGrad)" stroke-width="2.2" fill="none"/>
+            <path d="M102 18C104 25 101 31 95 35C95 28 98 22 102 18Z" stroke="url(#moGoldGrad)" stroke-width="2.2" fill="none"/>
+            <path d="M67 27C68 33 73 37 80 38C77 32 72 28 67 27Z" stroke="url(#moGoldGrad)" stroke-width="2" fill="none"/>
+            <path d="M113 27C112 33 107 37 100 38C103 32 108 28 113 27Z" stroke="url(#moGoldGrad)" stroke-width="2" fill="none"/>
+            <path
+              d="M36 74C24 72 22 54 36 47C47 42 52 55 48 69C45 79 42 84 40 86C48 72 58 46 66 44C72 43 70 67 69 77C75 63 85 43 92 43C98 43 94 68 92 78"
+              stroke="url(#moGoldGrad)"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M126 42C109 42 98 56 100 71C102 85 117 89 133 83C148 77 155 61 148 49C142 39 128 39 119 46C112 52 114 63 125 68C136 73 151 74 160 68"
+              stroke="url(#moGoldGrad)"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <text
+              x="90"
+              y="108"
+              text-anchor="middle"
+              fill="#2B221E"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-style="italic"
+              font-weight="700"
+              font-size="31"
+            >
+              Saboaria
+            </text>
+            <text
+              x="90"
+              y="121"
+              text-anchor="middle"
+              fill="#6E5844"
+              font-family="'Inter', sans-serif"
+              font-weight="600"
+              font-size="7.2"
+              letter-spacing="1.7"
+            >
+              UM CARINHO DA NATUREZA
+            </text>
+          </svg>
+        </div>
+        <div class="hidden md:block">
+          <div class="font-serifEditorial text-xl font-bold leading-none text-charcoal tracking-wide">
+            MO Saboaria
+          </div>
+          <div class="text-[11px] uppercase tracking-[0.16em] text-bronze font-medium mt-0.5">
+            Um Carinho da Natureza
+          </div>
+        </div>
+      </button>
+
+      <!-- Navegação rápida das páginas no Desktop -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-creamCard p-1 rounded-full gold-border-subtle" aria-label="Páginas do catálogo">
+        <button
+          type="button"
+          data-nav-btn="0"
+          onclick="goToPage(0)"
+          class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition"
+        >
+          1. Kits & Oferta
+        </button>
+        <button
+          type="button"
+          data-nav-btn="1"
+          onclick="goToPage(1)"
+          class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition"
+        >
+          2. Sabonetes Artesanais
+        </button>
+      </nav>
+
+      <!-- Botões de ação: "Faça um com seu jeitinho" + Pedido WhatsApp -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="openCustomBuilderModal()"
+          class="inline-flex items-center gap-1.5 bg-creamCard hover:bg-bronze/15 text-charcoal border border-bronze/45 text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-full shadow-xs transition active:scale-95"
+          title="Monte um sabonete totalmente personalizado"
+        >
+          <span class="text-terracotta">✦</span>
+          <span class="hidden sm:inline">Faça um com seu jeitinho</span>
+          <span class="sm:hidden">Seu jeitinho</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openOrderDrawer()"
+          class="relative inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-full shadow-cardSoft transition active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Meu Pedido</span>
+          <span
+            id="cart-badge"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-cream text-terracotta text-[11px] font-bold"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de navegação mobile/tablet -->
+    <div class="lg:hidden px-4 pb-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button
+          type="button"
+          data-nav-btn="0"
+          onclick="goToPage(0)"
+          class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition"
+        >
+          Kits & Oferta
+        </button>
+        <button
+          type="button"
+          data-nav-btn="1"
+          onclick="goToPage(1)"
+          class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition"
+        >
+          Sabonetes Artesanais
+        </button>
+      </div>
+      <span class="shrink-0 text-[11px] text-bronze font-medium flex items-center gap-1">
+        <span>Arraste</span>
+        <span>⇄</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- ÁREA PRINCIPAL DESLIZÁVEL (ARRASTE ENTRE AS PÁGINAS DO CATÁLOGO)      -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-12 relative">
+    <!-- Controles Laterais Flutuantes para Desktop -->
+    <div class="hidden md:flex items-center justify-between mb-4">
+      <p class="text-xs text-bronze font-medium flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+        <span>Arraste para o lado ou use as setas para alternar entre Kits e Sabonetes · Clique no sabor para escolher as gramas</span>
+      </p>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="prevPage()"
+          id="btn-prev-desktop"
+          class="w-9 h-9 rounded-full bg-creamCard gold-border-subtle flex items-center justify-center text-charcoal hover:bg-terracotta hover:text-white transition disabled:opacity-35"
+          aria-label="Página anterior"
+        >
+          ‹
+        </button>
+        <span id="page-indicator-text" class="text-xs font-semibold text-charcoal px-2">Página 1 de 2</span>
+        <button
+          type="button"
+          onclick="nextPage()"
+          id="btn-next-desktop"
+          class="w-9 h-9 rounded-full bg-creamCard gold-border-subtle flex items-center justify-center text-charcoal hover:bg-terracotta hover:text-white transition disabled:opacity-35"
+          aria-label="Próxima página"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+
+    <!-- Viewport com suporte a toque/arraste (Touch & Mouse Drag) -->
+    <div id="catalog-viewport" class="catalog-viewport overflow-hidden rounded-3xl">
+      <div id="catalog-track" class="catalog-track">
+
+        <!-- =============================================================== -->
+        <!-- PÁGINA 1: KITS COMPLETOS P + M + G & OFERTA DO DIA              -->
+        <!-- =============================================================== -->
+        <section class="catalog-slide px-0.5" aria-label="Página 1: Kits Completos e Oferta do Dia">
+          <div class="text-center max-w-2xl mx-auto mb-6">
+            <span class="inline-block text-[11px] uppercase tracking-[0.22em] font-semibold text-terracotta bg-terracotta/10 px-3.5 py-1 rounded-full mb-2">
+              Página 01 · Kits Especiais & Oferta do Dia
+            </span>
+            <h1 class="font-serifEditorial text-3xl sm:text-5xl font-bold text-charcoal tracking-tight">
+              Kits Completos P · M · G
+            </h1>
+            <p class="text-sm sm:text-base text-charcoal/75 mt-1">
+              Escolha seu combo completo com <strong>1P (45g) + 1M (90g) + 1G (120g)</strong>, aproveite o <strong>Kit em Desconto de Hoje</strong> e adicione direto ao seu pedido.
+            </p>
+            <div class="mt-3">
+              <button
+                type="button"
+                onclick="openCustomBuilderModal()"
+                class="inline-flex items-center gap-2 bg-terracotta/10 hover:bg-terracotta text-terracottaDark hover:text-white border border-terracotta/35 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition shadow-xs"
+              >
+                <span>✦ Faça um com seu jeitinho — Montar Sabonete Personalizado</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- BANNER DINÂMICO: KIT EM DESCONTO DO DIA DA SEMANA -->
+          <div id="daily-deal-banner" class="mb-7">
+            <!-- Preenchido dinamicamente conforme o dia da semana -->
+          </div>
+
+          <!-- SEÇÃO DE COMPRA DIRETA DOS KITS COMPLETOS (P + M + G) -->
+          <div class="mb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 pb-3 border-b border-bronze/20">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bronze">Combos Completos · 1P (45g) + 1M (90g) + 1G (120g)</span>
+                <h2 class="font-serifEditorial text-2xl sm:text-3xl font-bold text-charcoal">
+                  Escolha e Compre seu Kit
+                </h2>
+              </div>
+              <span class="text-xs text-charcoal/70">
+                Valor avulso dos 3 tamanhos: <span class="line-through">R$ 71,00</span> · Nos kits a partir de <strong class="text-terracotta">R$ 58,00</strong>
+              </span>
+            </div>
+
+            <div id="grid-kits" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              <!-- Preenchido dinamicamente via JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- PÁGINA 2: SABONETES ARTESANAIS (TODOS OS SABORES + ESCOLHA DE GRAMAS) -->
+        <!-- =============================================================== -->
+        <section class="catalog-slide px-0.5" aria-label="Página 2: Sabonetes Artesanais">
+          <div class="text-center max-w-2xl mx-auto mb-6">
+            <span class="inline-block text-[11px] uppercase tracking-[0.22em] font-semibold text-terracotta bg-terracotta/10 px-3.5 py-1 rounded-full mb-2">
+              Página 02 · Sabonetes Artesanais
+            </span>
+            <h2 class="font-serifEditorial text-3xl sm:text-5xl font-bold text-charcoal tracking-tight">
+              Escolha o Sabor & as Gramas
+            </h2>
+            <p class="text-sm sm:text-base text-charcoal/75 mt-1">
+              Clique em qualquer fragrância ou ativo botânico abaixo para selecionar o peso ideal: <strong>45g (P)</strong>, <strong>90g (M)</strong> ou <strong>120g Massageador (G)</strong>.
+            </p>
+            <div class="mt-3">
+              <button
+                type="button"
+                onclick="openCustomBuilderModal()"
+                class="inline-flex items-center gap-2 bg-terracotta/10 hover:bg-terracotta text-terracottaDark hover:text-white border border-terracotta/35 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition shadow-xs"
+              >
+                <span>✦ Faça um com seu jeitinho — Montar Sabonete Personalizado</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabela Unificada de Gramaturas (45g, 90g e 120g) -->
+          <div class="bg-creamCard gold-border-subtle rounded-3xl p-4 sm:p-5 mb-6 shadow-cardSoft">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-bronze">
+                  Tabela de Gramaturas Disponíveis
+                </div>
+                <div class="font-serifEditorial text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">
+                  Todos os sabores nos 3 tamanhos
+                </div>
+                <p class="text-xs text-charcoal/70 mt-0.5">
+                  Na opção <strong>45g (P)</strong>, quanto mais unidades no pedido, menor o valor por sabonete!
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                <div class="bg-cream rounded-2xl px-3.5 py-2.5 border border-bronze/25 text-center">
+                  <div class="text-[11px] uppercase font-bold text-bronze">45g (Tamanho P)</div>
+                  <div class="font-serifEditorial text-xl sm:text-2xl font-bold text-charcoal">R$ 12,00</div>
+                  <div class="text-[10px] text-terracotta font-semibold">10+ un.: R$ 10 · 25+ un.: R$ 7</div>
+                </div>
+                <div class="bg-terracotta/10 rounded-2xl px-3.5 py-2.5 border border-terracotta/35 text-center">
+                  <div class="text-[11px] uppercase font-bold text-terracotta">90g (Tamanho M)</div>
+                  <div class="font-serifEditorial text-xl sm:text-2xl font-bold text-terracotta">R$ 24,00</div>
+                  <div class="text-[10px] text-charcoal/75">Barra uso diário</div>
+                </div>
+                <div class="bg-terracotta text-white rounded-2xl px-3.5 py-2.5 text-center shadow-sm">
+                  <div class="text-[11px] uppercase font-bold text-cream/90">120g (Tamanho G)</div>
+                  <div class="font-serifEditorial text-xl sm:text-2xl font-bold">R$ 35,00</div>
+                  <div class="text-[10px] text-cream/90">Massageador anatômico</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vitrine Geral de Sabores -->
+          <div id="grid-sabonetes-geral" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Preenchido dinamicamente via JavaScript -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Indicador de Pontos (Dots) na base -->
+    <div class="flex items-center justify-center gap-2.5 mt-7" aria-label="Indicador de página">
+      <button
+        type="button"
+        onclick="goToPage(0)"
+        data-dot="0"
+        class="page-dot h-2.5 rounded-full transition-all"
+        aria-label="Ir para Kits e Oferta"
+      ></button>
+      <button
+        type="button"
+        onclick="goToPage(1)"
+        data-dot="1"
+        class="page-dot h-2.5 rounded-full transition-all"
+        aria-label="Ir para Sabonetes Artesanais"
+      ></button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE DETALHES DO PRODUTO (FÓRMULA, BENEFÍCIOS E ADIÇÃO AO PEDIDO) -->
+  <!-- ===================================================================== -->
+  <div
+    id="product-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+  >
+    <div class="animate-detail relative w-full max-w-2xl bg-cream rounded-3xl gold-border-subtle shadow-2xl overflow-hidden my-auto">
+      <button
+        type="button"
+        onclick="closeProductModal()"
+        class="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 bg-creamCard/95 hover:bg-terracotta text-charcoal hover:text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-md border border-bronze/25 transition"
+      >
+        <span>← Voltar ao Catálogo</span>
+      </button>
+
+      <div id="product-modal-content" class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Preenchido dinamicamente via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JANELA / MODAL DE PERSONALIZAÇÃO: "FAÇA UM COM SEU JEITINHO"          -->
+  <!-- ===================================================================== -->
+  <div
+    id="custom-builder-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/65 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="custom-builder-title"
+  >
+    <div class="animate-detail relative w-full max-w-3xl bg-cream rounded-3xl gold-border-subtle shadow-2xl overflow-hidden my-auto p-5 sm:p-8">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-bronze/25">
+        <div>
+          <span class="inline-block text-[11px] uppercase tracking-[0.2em] font-bold text-terracotta bg-terracotta/10 px-3 py-0.5 rounded-full mb-1">
+            Criação Exclusiva · MO Saboaria
+          </span>
+          <h3 id="custom-builder-title" class="font-serifEditorial text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+            Faça um com seu jeitinho
+          </h3>
+          <p class="text-xs sm:text-sm text-charcoal/75 mt-0.5">
+            Combine o tamanho, argilas, ervas, esfoliantes e fragrâncias favoritas para criarmos o seu sabonete sob medida.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCustomBuilderModal()"
+          class="shrink-0 inline-flex items-center gap-1 bg-creamCard hover:bg-terracotta text-charcoal hover:text-white text-xs font-semibold px-3 py-2 rounded-full border border-bronze/30 transition"
+          aria-label="Fechar janela de personalização"
+        >
+          <span>✕ Fechar</span>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5 max-h-[65vh] overflow-y-auto pr-1">
+        <!-- Passo 1: Tamanho -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">
+            1. Escolha o Tamanho
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="builder-size-options">
+            <button
+              type="button"
+              data-builder-size="P"
+              onclick="setBuilderSize('P')"
+              class="builder-size-btn p-3 rounded-2xl border text-left transition"
+            >
+              <div class="font-bold text-sm">P · 45g</div>
+              <div class="text-xs opacity-85">R$ 12 un. (10+ R$ 10 · 25+ R$ 7)</div>
+            </button>
+            <button
+              type="button"
+              data-builder-size="M"
+              onclick="setBuilderSize('M')"
+              class="builder-size-btn p-3 rounded-2xl border text-left transition"
+            >
+              <div class="font-bold text-sm">M · 90g</div>
+              <div class="text-xs opacity-85">R$ 24,00 cada</div>
+            </button>
+            <button
+              type="button"
+              data-builder-size="G"
+              onclick="setBuilderSize('G')"
+              class="builder-size-btn p-3 rounded-2xl border text-left transition"
+            >
+              <div class="font-bold text-sm">G · 120g Massageador</div>
+              <div class="text-xs opacity-85">R$ 35,00 cada</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Passo 2: Favoritos / Essências Base -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">
+            2. Essência ou Favorito Base (selecione 1 ou mais)
+          </div>
+          <div class="flex flex-wrap gap-2" id="builder-favoritos-chips"></div>
+        </div>
+
+        <!-- Passo 3: Argilas -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">
+            3. Argilas Naturais (opcional)
+          </div>
+          <div class="flex flex-wrap gap-2" id="builder-argilas-chips"></div>
+        </div>
+
+        <!-- Passo 4: Ervas -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-sage mb-2">
+            4. Ervas Botânicas (opcional)
+          </div>
+          <div class="flex flex-wrap gap-2" id="builder-ervas-chips"></div>
+        </div>
+
+        <!-- Passo 5: Esfoliação -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">
+              5. Esfoliação & Nutrição (opcional)
+            </span>
+            <span id="builder-bucha-hint" class="text-[11px] text-charcoal/65">
+              Bucha vegetal disponível somente nos tamanhos M e G
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="builder-esfoliacao-chips"></div>
+        </div>
+
+        <!-- Passo 6: Observação livre -->
+        <div>
+          <label for="builder-custom-note" class="block text-xs font-bold uppercase tracking-wider text-bronze mb-1.5">
+            6. Algum detalhe especial? (cor, camada, etiqueta de lembrancinha...)
+          </label>
+          <input
+            id="builder-custom-note"
+            type="text"
+            placeholder="Ex.: Camadas rosa e branco, cheirinho suave, tag de aniversário..."
+            oninput="updateBuilderPreview()"
+            class="w-full text-xs sm:text-sm bg-creamCard border border-bronze/30 rounded-xl px-3.5 py-2.5 text-charcoal focus:outline-none focus:border-terracotta"
+          />
+        </div>
+      </div>
+
+      <!-- Prévia da criação + Quantidade + Adicionar -->
+      <div class="mt-5 pt-4 border-t border-bronze/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-bronze">Resumo da sua criação</div>
+          <div id="builder-summary-text" class="text-xs sm:text-sm font-semibold text-charcoal">
+            Sabonete Personalizado · P · 45g
+          </div>
+          <div id="builder-unit-price" class="font-serifEditorial text-2xl font-bold text-terracotta">
+            R$ 12,00 <span class="text-xs font-sans font-normal text-charcoal/65">un.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 self-end sm:self-center">
+          <div class="inline-flex items-center border border-bronze/35 rounded-full bg-creamCard">
+            <button
+              type="button"
+              onclick="changeBuilderQuantity(-1)"
+              class="px-3 py-1.5 text-sm font-bold text-charcoal hover:text-terracotta"
+              aria-label="Diminuir quantidade personalizada"
+            >
+              −
+            </button>
+            <span id="builder-qty-value" class="px-2.5 text-sm font-bold text-charcoal">1</span>
+            <button
+              type="button"
+              onclick="changeBuilderQuantity(1)"
+              class="px-3 py-1.5 text-sm font-bold text-charcoal hover:text-terracotta"
+              aria-label="Aumentar quantidade personalizada"
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="addCustomSoapToCart()"
+            class="bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-cardSoft transition active:scale-95"
+          >
+            Adicionar ao Pedido →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GAVETA / MODAL DE PEDIDO E ENVIO DIRETO PARA WHATSAPP                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="order-drawer"
+    class="fixed inset-0 z-50 hidden justify-end bg-charcoal/55 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Resumo do pedido MO Saboaria"
+  >
+    <div class="w-full max-w-md bg-cream h-full flex flex-col shadow-2xl border-l border-bronze/25 p-5 sm:p-6 overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-bronze/20">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-bronze font-semibold">MO Saboaria</span>
+          <h3 class="font-serifEditorial text-2xl font-bold text-charcoal">Resumo do Pedido</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeOrderDrawer()"
+          class="w-9 h-9 rounded-full bg-creamCard border border-bronze/25 flex items-center justify-center text-charcoal hover:bg-terracotta hover:text-white transition"
+          aria-label="Fechar pedido"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Lista de itens -->
+      <div id="order-items-list" class="flex-1 py-4 space-y-3">
+        <!-- Preenchido dinamicamente -->
+      </div>
+
+      <!-- Totais, Dados do Cliente, WhatsApp Oficial Travado e Mensagem -->
+      <div class="pt-4 border-t border-bronze/20 space-y-3">
+        <div id="linha-p-discount-note" class="hidden text-xs bg-terracotta/10 text-terracottaDark px-3 py-2 rounded-xl font-medium">
+          <!-- Aviso de faixa aplicada -->
+        </div>
+
+        <div class="flex items-center justify-between text-base font-bold text-charcoal">
+          <span>Total Estimado</span>
+          <span id="order-total-value" class="font-serifEditorial text-2xl text-terracotta">R$ 0,00</span>
+        </div>
+
+        <!-- Dados do cliente e WhatsApp oficial fixo -->
+        <div class="bg-creamCard rounded-2xl p-3.5 border border-bronze/25 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 bg-sage/10 border border-sage/30 rounded-xl px-3 py-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-sage">WhatsApp Oficial · MO Saboaria</div>
+              <div class="text-xs font-bold text-charcoal">(19) 99793-1621</div>
+            </div>
+            <span class="text-[10px] font-semibold bg-white text-sage px-2 py-0.5 rounded-full border border-sage/25">
+              Destino Fixo
+            </span>
+          </div>
+
+          <div>
+            <label for="customer-name-input" class="block text-[11px] font-bold uppercase tracking-wider text-bronze mb-1">
+              Seu Nome
+            </label>
+            <input
+              id="customer-name-input"
+              type="text"
+              placeholder="Ex.: Maria Clara"
+              oninput="updateOrderSummaryUI()"
+              class="w-full text-xs bg-cream border border-bronze/30 rounded-xl px-3 py-2 text-charcoal focus:outline-none focus:border-terracotta"
+            />
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-bronze mb-1">
+              Como deseja receber?
+            </span>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="delivery-btn-retirada"
+                onclick="setDeliveryMode('Retirada')"
+                class="py-1.5 px-3 rounded-xl text-xs font-semibold border transition"
+              >
+                Retirada
+              </button>
+              <button
+                type="button"
+                id="delivery-btn-entrega"
+                onclick="setDeliveryMode('Entrega')"
+                class="py-1.5 px-3 rounded-xl text-xs font-semibold border transition"
+              >
+                Entrega
+              </button>
+            </div>
+          </div>
+
+          <div id="customer-address-wrap" class="hidden">
+            <label for="customer-address-input" class="block text-[11px] font-bold uppercase tracking-wider text-bronze mb-1">
+              Bairro / Endereço para Entrega
+            </label>
+            <input
+              id="customer-address-input"
+              type="text"
+              placeholder="Ex.: Centro, Rua das Flores, 120"
+              oninput="updateOrderSummaryUI()"
+              class="w-full text-xs bg-cream border border-bronze/30 rounded-xl px-3 py-2 text-charcoal focus:outline-none focus:border-terracotta"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="whatsapp-message-preview" class="block text-[11px] font-semibold uppercase tracking-wider text-bronze mb-1">
+            Mensagem pronta para enviar no WhatsApp
+          </label>
+          <textarea
+            id="whatsapp-message-preview"
+            rows="4"
+            readonly
+            class="w-full text-xs bg-creamCard border border-bronze/25 rounded-2xl p-3 text-charcoal/85 resize-none focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div id="whatsapp-status-note" class="hidden text-xs bg-sage/15 text-charcoal px-3 py-2 rounded-xl font-medium"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="sendOrderToWhatsapp()"
+            class="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold shadow-cardSoft transition flex items-center justify-center gap-1.5"
+          >
+            <span>Enviar no WhatsApp</span>
+            <span>→</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="copyOrderMessage()"
+            class="w-full py-3 px-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold shadow-cardSoft transition"
+          >
+            Copiar Mensagem
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DADOS DO CATÁLOGO + LÓGICA DE NAVEGAÇÃO, FORMULÁRIO E PEDIDOS         -->
+  <!-- ===================================================================== -->
+  <script>
+    // Número oficial da MO Saboaria travado e imutável
+    const STORE_WHATSAPP = Object.freeze({
+      digits: "5519997931621",
+      display: "(19) 99793-1621",
+      baseUrl: "https://wa.me/5519997931621"
+    });
+
+    const SIZE_PRICING = {
+      P: { code: "P", label: "P · 45g", price: 12 },
+      M: { code: "M", label: "M · 90g", price: 24 },
+      G: { code: "G", label: "G · 120g Massageador", price: 35 },
+      KIT: { code: "KIT", label: "Kit Completo (1P + 1M + 1G)", price: 65 }
+    };
+
+    // Produtos individuais (Sabores disponíveis em 45g, 90g e 120g Massageador)
+    const PRODUCTS = [
+      {
+        id: "anil-sal-grosso",
+        name: "Anil & Sal Grosso",
+        groupLabel: "45g · 90g · 120g Massageador",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "P",
+        imageFile: "imagens/anil-sal-grosso.png",
+        tagline: "Purificação energética, limpeza profunda e sensação de renovação no banho.",
+        fragrance: "Ervas frescas suaves com nota mineral limpa",
+        visualBadge: "Disponível em 45g (P), 90g (M) e 120g Massageador (G)",
+        swatchGradient: "linear-gradient(135deg, #1E468C 0%, #376BC4 65%, #D9E6FA 100%)",
+        formula: [
+          "Base glicerinada 100% vegetal hipoalergênica",
+          "Cristais selecionados de sal grosso natural",
+          "Extrato glicólico de alecrim e toque de anil",
+          "Óleo vegetal de coco babaçu para manter a hidratação"
+        ],
+        benefits: [
+          "Promove limpeza profunda e esfoliação suave",
+          "Sensação imediata de leveza e bem-estar",
+          "Ideal para banhos revigorantes ao fim do dia"
+        ]
+      },
+      {
+        id: "maracuja",
+        name: "Maracujá",
+        groupLabel: "45g · 90g · 120g Massageador",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "P",
+        imageFile: "imagens/maracuja.png",
+        tagline: "Ação calmante natural com sementes reais de maracujá para esfoliação delicada.",
+        fragrance: "Polpa fresca e relaxante de maracujá maduro",
+        visualBadge: "Disponível em 45g (P), 90g em camadas (M) e 120g Massageador (G)",
+        swatchGradient: "linear-gradient(180deg, #E4A21B 0%, #F5C84B 55%, #FFF7DB 100%)",
+        formula: [
+          "Base glicerinada vegetal cremosa",
+          "Extrato glicólico natural de maracujá (Passiflora)",
+          "Sementes desidratadas de maracujá",
+          "Manteiga de karité emoliente"
+        ],
+        benefits: [
+          "Acalma a pele sensível e reduz o desconforto",
+          "Esfoliação suave que renova a textura da pele",
+          "Perfume frutado relaxante"
+        ]
+      },
+      {
+        id: "mel-camomila",
+        name: "Mel & Camomila",
+        groupLabel: "45g · 90g · 120g Massageador",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "P",
+        imageFile: "imagens/mel-camomila.png",
+        tagline: "Nutrição dourada com flores de camomila desidratadas e mel puro.",
+        fragrance: "Flores secas de camomila com doçura suave de mel silvestre",
+        visualBadge: "Disponível em 45g (P), 90g (M) e 120g Massageador (G)",
+        swatchGradient: "linear-gradient(135deg, #B9721D 0%, #E2A336 60%, #F7DF9C 100%)",
+        formula: [
+          "Base glicerinada vegetal transparente e cremosa",
+          "Mel puro silvestre umectante",
+          "Flores naturais selecionadas de camomila",
+          "Extrato glicólico de aveia e calêndula"
+        ],
+        benefits: [
+          "Hidratação intensa e toque aveludado",
+          "Ação suavizante ideal para peles secas ou delicadas",
+          "Espuma rica, cremosa e reconfortante"
+        ]
+      },
+      {
+        id: "pitaya",
+        name: "Pitaya",
+        groupLabel: "45g · 90g · 120g Massageador",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "P",
+        imageFile: "imagens/pitaya.png",
+        tagline: "Visual vibrante com sementes naturais e ativos antioxidantes revitalizantes.",
+        fragrance: "Notas tropicais frescas e adocicadas de pitaya rosa",
+        visualBadge: "Disponível em 45g (P), 90g (M) e 120g Massageador (G)",
+        swatchGradient: "linear-gradient(135deg, #C81E62 0%, #EA4C89 55%, #F8C6D8 100%)",
+        formula: [
+          "Base glicerinada vegetal enriquecida",
+          "Extrato glicólico antioxidante de frutas vermelhas e pitaya",
+          "Micro-sementes esfoliantes naturais",
+          "Óleo de semente de uva"
+        ],
+        benefits: [
+          "Deixa a pele luminosa, macia e perfumada",
+          "Auxilia na revitalização da pele opaca",
+          "Excelente opção para presentes e kits"
+        ]
+      },
+      {
+        id: "melancia-perfume",
+        name: "Melancia (Essência Perfume)",
+        groupLabel: "45g · 90g · 120g Massageador",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "P",
+        imageFile: "imagens/melancia-perfume.png",
+        tagline: "Fatia artesanal em 3 camadas com essência inspirada em perfume fino.",
+        fragrance: "Melancia fresca com toque sofisticado de alta perfumaria",
+        visualBadge: "Disponível em 45g (P), 90g (M) e 120g Massageador (G)",
+        swatchGradient: "linear-gradient(180deg, #D93848 0%, #EB6B78 52%, #F6F5F0 72%, #4D8B48 100%)",
+        formula: [
+          "Base glicerinada vegetal trabalhada em três camadas",
+          "Essência premium inspirada em perfume fino",
+          "Extrato glicólico hidratante de pepino e melancia",
+          "Sementes naturais decorativas"
+        ],
+        benefits: [
+          "Perfumação prolongada na pele após o banho",
+          "Visual encantador que valoriza lavabos e presentes",
+          "Limpeza suave sem ressecar"
+        ]
+      },
+      {
+        id: "ervas-aromas",
+        name: "Ervas & Aromas (Personalizado)",
+        groupLabel: "45g · 90g · 120g · Variedades",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "P",
+        optionLabel: "Escolha a Variedade de Ervas (obrigatório)",
+        optionPrefix: "Ervas: ",
+        customOptions: ["Camomila", "Alecrim", "Camomila + Alecrim"],
+        imageFile: "imagens/ervas-aromas.png",
+        tagline: "Combinação botânica personalizada com ervas selecionadas: Camomila, Alecrim ou Camomila + Alecrim.",
+        fragrance: "Herbal fresco equilibrado com alecrim, camomila e toque suave de capim-limão",
+        visualBadge: "Escolha o peso (45g, 90g ou 120g) e a variedade: Camomila, Alecrim ou Camomila + Alecrim",
+        swatchGradient: "linear-gradient(135deg, #D8CEB8 0%, #EAE3D2 60%, #7B8E6B 100%)",
+        formula: [
+          "Base glicerinada vegetal cremosa",
+          "Ervas naturais desidratadas à sua escolha: Camomila, Alecrim ou Camomila + Alecrim",
+          "Extrato glicólico calmante e revitalizante de aloe vera (babosa)",
+          "Óleo essencial natural botânico"
+        ],
+        benefits: [
+          "Camomila: ação calmante, suavizante e relaxante",
+          "Alecrim: efeito revigorante, tonificante e refrescante",
+          "Camomila + Alecrim: equilíbrio perfeito entre relaxamento e frescor"
+        ]
+      },
+      {
+        id: "argilas-naturais",
+        name: "Argilas Naturais (Personalizada)",
+        groupLabel: "45g · 90g · 120g · 5 Argilas",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "P",
+        optionLabel: "Personalize sua Argila (obrigatório)",
+        optionPrefix: "Argila ",
+        customOptions: ["Branca", "Rosa", "Preta", "Verde", "Dolomita"],
+        imageFile: "imagens/argilas-p.png",
+        tagline: "Tratamento facial e corporal personalizado com a argila ideal para a sua pele: Branca, Rosa, Preta, Verde ou Dolomita.",
+        fragrance: "Toque botânico suave e mineral que preserva a pureza da argila selecionada",
+        visualBadge: "Disponível em 45g, 90g e 120g Massageador · Escolha entre as 5 argilas",
+        swatchGradient: "linear-gradient(135deg, #F2EDE4 0%, #E7B8C4 35%, #8C9E82 68%, #3B3B3B 100%)",
+        formula: [
+          "Base glicerinada 100% vegetal suave",
+          "Argila natural pura personalizada (Branca, Rosa, Preta, Verde ou Dolomita)",
+          "Extrato glicólico hidratante de aveia e aloe vera",
+          "Óleo vegetal prensado a frio"
+        ],
+        benefits: [
+          "Branca: clareadora, suavizante e iluminadora",
+          "Rosa: calmante, revitalizante e ideal para peles sensíveis",
+          "Preta: detox profundo e controle de oleosidade",
+          "Verde: adstringente, secativa e purificante",
+          "Dolomita: efeito porcelana, calmante e uniformizador"
+        ]
+      },
+      {
+        id: "esfoliacao-natural",
+        name: "Esfoliação Natural (Personalizada)",
+        groupLabel: "45g · 90g · 120g · Esfoliante",
+        category: "SABONETE",
+        allowedSizes: ["P", "M", "G"],
+        defaultSize: "M",
+        optionLabel: "Escolha o Esfoliante Natural (obrigatório)",
+        optionPrefix: "Esfoliação: ",
+        customOptions: ["Bucha vegetal", "Aveia", "Fubá", "Açafrão", "Mel"],
+        imageFile: "imagens/esfoliacao.png",
+        tagline: "Renovação suave ou intensa com ativos naturais: Bucha vegetal (somente M e G), Aveia, Fubá, Açafrão ou Mel.",
+        fragrance: "Toque natural acolhedor que combina com o ativo esfoliante selecionado",
+        visualBadge: "Aveia, Fubá, Açafrão e Mel em 45g/90g/120g · Bucha vegetal somente em 90g (M) e 120g (G)",
+        swatchGradient: "linear-gradient(135deg, #D9A243 0%, #E7C88B 50%, #9C7244 100%)",
+        formula: [
+          "Base glicerinada 100% vegetal hidratante",
+          "Ativo esfoliante ou nutritivo à sua escolha (Bucha vegetal no M/G, Aveia, Fubá, Açafrão ou Mel)",
+          "Óleo vegetal de amêndoas doces para evitar ressecamento",
+          "Extrato glicólico calmante de calêndula"
+        ],
+        benefits: [
+          "Bucha vegetal (somente M e G): esfoliação corporal profunda e ativadora",
+          "Aveia: esfoliação delicada, calmante e hidratante",
+          "Fubá: renovação celular suave e maciez imediata",
+          "Açafrão: ação purificante, iluminadora e antioxidante",
+          "Mel: nutrição intensa, umectação e toque aveludado"
+        ]
+      }
+    ];
+
+    const OPTIONAL_EXFOLIATION_LIST = [
+      "Sem esfoliação",
+      "Bucha vegetal",
+      "Aveia",
+      "Fubá",
+      "Açafrão",
+      "Mel"
+    ];
+
+    // Kits Completos (1P 45g + 1M 90g + 1G 120g) — Preço normal R$ 65,00 | Oferta do Dia R$ 58,00
+    const KITS_DATA = [
+      {
+        id: "kit-pitaya",
+        name: "Kit Pitaya Completo (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-pitaya.png",
+        tagline: "Combo completo de Pitaya com 1 sabonete P (45g), 1 sabonete M (90g) e 1 Massageador G (120g).",
+        fragrance: "Notas tropicais frescas e adocicadas de pitaya rosa",
+        visualBadge: "Inclui 1P (45g) + 1M (90g) + 1G Massageador (120g)",
+        swatchGradient: "linear-gradient(135deg, #C81E62 0%, #EA4C89 55%, #F8C6D8 100%)",
+        formula: [
+          "1x Sabonete Pitaya Tamanho P (45g)",
+          "1x Sabonete Pitaya Tamanho M (90g)",
+          "1x Massageador Pitaya Tamanho G (120g)",
+          "Embalagem presenteável artesanal sem plástico"
+        ],
+        benefits: [
+          "Economia garantida sobre o valor avulso (R$ 71,00)",
+          "Ideal para presentear ou montar sua rotina completa",
+          "Ação antioxidante e luminosa"
+        ]
+      },
+      {
+        id: "kit-melancia",
+        name: "Kit Melancia Perfume (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-melancia.png",
+        tagline: "Trio completo de Melancia com essência inspirada em perfume fino nos tamanhos P, M e G.",
+        fragrance: "Melancia fresca com toque sofisticado de alta perfumaria",
+        visualBadge: "Inclui 1P (45g) + 1M (90g) + 1G Massageador (120g)",
+        swatchGradient: "linear-gradient(180deg, #D93848 0%, #EB6B78 52%, #F6F5F0 72%, #4D8B48 100%)",
+        formula: [
+          "1x Sabonete Melancia Tamanho P (45g)",
+          "1x Sabonete Melancia Tamanho M (90g)",
+          "1x Massageador Melancia Tamanho G (120g)",
+          "Embalagem presenteável artesanal"
+        ],
+        benefits: [
+          "Perfumação prolongada após o banho",
+          "Visual artesanal em camadas",
+          "Economia em relação aos itens separados"
+        ]
+      },
+      {
+        id: "kit-maracuja",
+        name: "Kit Maracujá Calmante (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-maracuja.png",
+        tagline: "Combo relaxante de Maracujá com sementes naturais nos três tamanhos: P, M e G.",
+        fragrance: "Polpa fresca e relaxante de maracujá maduro",
+        visualBadge: "Inclui 1P (45g) + 1M (90g) + 1G Massageador (120g)",
+        swatchGradient: "linear-gradient(180deg, #E4A21B 0%, #F5C84B 55%, #FFF7DB 100%)",
+        formula: [
+          "1x Sabonete Maracujá Tamanho P (45g)",
+          "1x Sabonete Maracujá em Camadas Tamanho M (90g)",
+          "1x Massageador Maracujá Tamanho G (120g)",
+          "Embalagem presenteável artesanal"
+        ],
+        benefits: [
+          "Acalma a pele e proporciona banho relaxante",
+          "Esfoliação suave com sementes naturais",
+          "Ótimo para presente ou autocuidado"
+        ]
+      },
+      {
+        id: "kit-anil",
+        name: "Kit Anil & Sal Grosso (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-anil.png",
+        tagline: "Trio completo de limpeza energética e purificação com Anil & Sal Grosso (P + M + G).",
+        fragrance: "Ervas frescas suaves com nota mineral limpa",
+        visualBadge: "Inclui 1P (45g) + 1M (90g) + 1G Massageador (120g)",
+        swatchGradient: "linear-gradient(135deg, #1E468C 0%, #376BC4 65%, #D9E6FA 100%)",
+        formula: [
+          "1x Sabonete Anil & Sal Grosso Tamanho P (45g)",
+          "1x Sabonete Anil & Sal Grosso Tamanho M (90g)",
+          "1x Massageador Anil & Sal Grosso Tamanho G (120g)",
+          "Embalagem presenteável artesanal"
+        ],
+        benefits: [
+          "Sensação imediata de renovação e leveza",
+          "Limpeza profunda da pele",
+          "Ideal para banhos revigorantes"
+        ]
+      },
+      {
+        id: "kit-mel-camomila",
+        name: "Kit Mel & Camomila (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-mel-camomila.png",
+        tagline: "Nutrição e suavidade dourada com flores de camomila e mel puro nos 3 tamanhos.",
+        fragrance: "Flores secas de camomila com doçura suave de mel silvestre",
+        visualBadge: "Inclui 1P (45g) + 1M (90g) + 1G Massageador (120g)",
+        swatchGradient: "linear-gradient(135deg, #B9721D 0%, #E2A336 60%, #F7DF9C 100%)",
+        formula: [
+          "1x Sabonete Mel & Camomila Tamanho P (45g)",
+          "1x Sabonete Mel & Camomila Tamanho M (90g)",
+          "1x Massageador Mel & Camomila Tamanho G (120g)",
+          "Embalagem presenteável artesanal"
+        ],
+        benefits: [
+          "Hidratação intensa e toque aveludado",
+          "Suaviza peles secas e delicadas",
+          "Espuma cremosa e aconchegante"
+        ]
+      },
+      {
+        id: "kit-ervas-aromas",
+        name: "Kit Ervas & Aromas (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-ervas.png",
+        tagline: "Combo botânico completo com alecrim e camomila desidratados nos tamanhos P, M e G.",
+        fragrance: "Herbal fresco equilibrado com alecrim, camomila e capim-limão",
+        visualBadge: "Inclui 1P (45g) + 1M (90g) + 1G Massageador (120g)",
+        swatchGradient: "linear-gradient(135deg, #D8CEB8 0%, #EAE3D2 60%, #7B8E6B 100%)",
+        formula: [
+          "1x Sabonete Ervas & Aromas Tamanho P (45g)",
+          "1x Sabonete Ervas & Aromas Tamanho M (90g)",
+          "1x Massageador Ervas & Aromas Tamanho G (120g)",
+          "Embalagem presenteável artesanal"
+        ],
+        benefits: [
+          "Equilíbrio perfeito entre frescor e relaxamento",
+          "Ativos botânicos naturais",
+          "Ideal para uso diário e presente"
+        ]
+      },
+      {
+        id: "kit-spa-domingo",
+        name: "Kit Spa Relaxante Mix (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-spa.png",
+        tagline: "Seleção especial combinando 3 aromas relaxantes nos tamanhos P, M e G.",
+        fragrance: "Harmonização floral e frutada de camomila, mel e maracujá",
+        visualBadge: "Inclui 1P Mel & Camomila + 1M Ervas + 1G Maracujá",
+        swatchGradient: "linear-gradient(135deg, #E2A336 0%, #7B8E6B 50%, #F5C84B 100%)",
+        formula: [
+          "1x Sabonete Mel & Camomila Tamanho P (45g)",
+          "1x Sabonete Ervas & Aromas Tamanho M (90g)",
+          "1x Massageador Maracujá Tamanho G (120g)",
+          "Embalagem presenteável artesanal"
+        ],
+        benefits: [
+          "Permite experimentar três fragrâncias em um único kit",
+          "Ritual completo de banho e massagem",
+          "Excelente opção de presente"
+        ]
+      },
+      {
+        id: "kit-argilas-naturais",
+        name: "Kit Argilas Naturais (P + M + G)",
+        groupLabel: "Kit 3 Tamanhos · 1P + 1M + 1G",
+        category: "KIT",
+        allowedSizes: ["KIT"],
+        defaultSize: "KIT",
+        customPrice: 65,
+        imageFile: "imagens/kit-argilas.png",
+        tagline: "Tratamento completo da pele com as argilas naturais da MO Saboaria (Branca, Rosa, Preta, Verde e Dolomita).",
+        fragrance: "Toque botânico suave e mineral",
+        visualBadge: "Inclui 1P Argila Rosa & Dolomita + 1M Argila Branca & Verde + 1G Massageador Argila Preta",
+        swatchGradient: "linear-gradient(135deg, #F2EDE4 0%, #E7B8C4 35%, #8C9E82 68%, #3B3B3B 100%)",
+        formula: [
+          "1x Sabonete Argila Rosa & Dolomita Tamanho P (45g) — suavidade facial",
+          "1x Sabonete Argila Branca & Verde Tamanho M (90g) — equilíbrio diário",
+          "1x Massageador Argila Preta Detox Tamanho G (120g) — limpeza profunda",
+          "Embalagem presenteável artesanal"
+        ],
+        benefits: [
+          "Combina os benefícios das argilas naturais em uma rotina completa",
+          "Limpeza, revitalização e efeito calmante na pele",
+          "Economia em relação aos itens avulsos"
+        ]
+      }
+    ];
+
+    // Programação automática de desconto por dia da semana (0 = Domingo ... 6 = Sábado)
+    const WEEKLY_DEALS = [
+      { dayIndex: 0, dayName: "Domingo", kitId: "kit-spa-domingo", promoPrice: 58 },
+      { dayIndex: 1, dayName: "Segunda-feira", kitId: "kit-pitaya", promoPrice: 58 },
+      { dayIndex: 2, dayName: "Terça-feira", kitId: "kit-melancia", promoPrice: 58 },
+      { dayIndex: 3, dayName: "Quarta-feira", kitId: "kit-maracuja", promoPrice: 58 },
+      { dayIndex: 4, dayName: "Quinta-feira", kitId: "kit-anil", promoPrice: 58 },
+      { dayIndex: 5, dayName: "Sexta-feira", kitId: "kit-mel-camomila", promoPrice: 58 },
+      { dayIndex: 6, dayName: "Sábado", kitId: "kit-ervas-aromas", promoPrice: 58 }
+    ];
+
+    function getTodayDeal() {
+      const todayIdx = new Date().getDay();
+      return WEEKLY_DEALS.find((d) => d.dayIndex === todayIdx) || WEEKLY_DEALS[1];
+    }
+
+    function getEffectiveKitPrice(kit) {
+      const todayDeal = getTodayDeal();
+      if (kit && kit.id === todayDeal.kitId) {
+        return todayDeal.promoPrice;
+      }
+      return kit && kit.customPrice ? kit.customPrice : 65;
+    }
+
+    function findCatalogItemById(id) {
+      return PRODUCTS.find((p) => p.id === id) || KITS_DATA.find((k) => k.id === id) || null;
+    }
+
+    // Visual botânico estilizado de reserva enquanto as fotos .png reais não são inseridas
+    function getSoapVisualSVG(product) {
+      const gradient = product.swatchGradient || "linear-gradient(135deg, #D9A05B 0%, #C85A32 100%)";
+      const isKit = product.category === "KIT";
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden" style="background: ${gradient};">
+          <div class="absolute inset-0 bg-white/15 backdrop-blur-[1px]"></div>
+          <div class="relative z-10 w-14 h-14 rounded-2xl bg-creamCard/90 border border-bronze/30 flex items-center justify-center shadow-sm mb-2">
+            <svg viewBox="0 0 64 64" class="w-8 h-8 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M32 10C22 20 18 30 22 40C25 47 32 52 32 52C32 52 39 47 42 40C46 30 42 20 32 10Z" />
+              <path d="M32 22V48M25 32L32 38L39 30" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <span class="relative z-10 inline-block bg-creamCard/92 text-charcoal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
+            ${isKit ? "Kit Artesanal MO" : "Sabonete Natural MO"}
+          </span>
+        </div>
+      `;
+    }
+
+    function handleProductImageError(imgEl, productId) {
+      const product = findCatalogItemById(productId);
+      if (imgEl && imgEl.parentElement && product) {
+        imgEl.parentElement.innerHTML = getSoapVisualSVG(product);
+      }
+    }
+
+    function renderProductMedia(product, isModal = false) {
+      if (product.imageFile) {
+        return `
+          <div class="w-full h-full relative bg-creamCard">
+            <img
+              src="${product.imageFile}"
+              alt="${product.name}"
+              class="w-full h-full object-cover ${isModal ? "" : "group-hover:scale-105 transition duration-500"}"
+              onerror="handleProductImageError(this, '${product.id}')"
+            />
+          </div>
+        `;
+      }
+      return getSoapVisualSVG(product);
+    }
+
+    function toggleWeeklySchedule() {
+      showWeeklySchedule = !showWeeklySchedule;
+      renderCatalogGrids();
+    }
+
+    function buyKitDirectly(kitId) {
+      const kit = KITS_DATA.find((k) => k.id === kitId);
+      if (!kit) return;
+      const effectivePrice = getEffectiveKitPrice(kit);
+      const todayDeal = getTodayDeal();
+      const isTodayPromo = kit.id === todayDeal.kitId;
+      const key = `${kit.id}__KIT`;
+      const existing = cart.find((item) => item.key === key);
+      if (existing) {
+        existing.quantity += 1;
+        existing.unitPriceOverride = effectivePrice;
+      } else {
+        cart.push({
+          key,
+          productId: kit.id,
+          sizeCode: "KIT",
+          quantity: 1,
+          unitPriceOverride: effectivePrice,
+          customSubtitle: isTodayPromo ? `Oferta de ${todayDeal.dayName}` : null
+        });
+      }
+      updateOrderSummaryUI();
+      openOrderDrawer();
+    }
+
+    function renderCatalogGrids() {
+      const todayDeal = getTodayDeal();
+      const todayKit = KITS_DATA.find((k) => k.id === todayDeal.kitId) || KITS_DATA[0];
+
+      // 1. Banner Oferta do Dia da Semana
+      const bannerEl = document.getElementById("daily-deal-banner");
+      if (bannerEl && todayKit) {
+        const scheduleListHTML = showWeeklySchedule
+          ? `
+            <div class="mt-4 pt-4 border-t border-bronze/20 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+              ${WEEKLY_DEALS.map((entry) => {
+                const k = KITS_DATA.find((item) => item.id === entry.kitId);
+                const isToday = entry.dayIndex === todayDeal.dayIndex;
+                return `
+                  <div class="rounded-2xl p-2.5 border text-left ${
+                    isToday
+                      ? "bg-terracotta text-white border-terracotta shadow-xs"
+                      : "bg-cream text-charcoal border-bronze/25"
+                  }">
+                    <div class="text-[10px] font-bold uppercase tracking-wider ${isToday ? "text-cream/90" : "text-bronze"}">
+                      ${entry.dayName}${isToday ? " · Hoje" : ""}
+                    </div>
+                    <div class="text-xs font-bold mt-0.5 line-clamp-1">${k ? k.name.replace(" (P + M + G)", "") : ""}</div>
+                    <div class="text-[11px] font-semibold mt-0.5 ${isToday ? "text-white" : "text-terracotta"}">
+                      R$ ${entry.promoPrice},00
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `
+          : "";
+
+        bannerEl.innerHTML = `
+          <div class="bg-creamCard gold-border-subtle rounded-3xl p-4 sm:p-6 shadow-editorial relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-full sm:w-28 h-28 rounded-2xl overflow-hidden border border-bronze/25 shrink-0">
+                  ${renderProductMedia(todayKit)}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="inline-block text-[10px] uppercase tracking-widest font-bold bg-terracotta text-white px-2.5 py-0.5 rounded-full">
+                      Oferta Especial de ${todayDeal.dayName}
+                    </span>
+                    <span class="text-[11px] font-semibold text-sage">
+                      Economia de R$ 13,00 sobre o avulso
+                    </span>
+                  </div>
+                  <h2 class="font-serifEditorial text-2xl sm:text-3xl font-bold text-charcoal">
+                    ${todayKit.name}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-charcoal/75 mt-0.5 max-w-xl">
+                    ${todayKit.tagline}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-bronze/20">
+                <div class="lg:text-right">
+                  <div class="text-xs text-charcoal/60">
+                    De <span class="line-through">R$ 65,00</span> por apenas
+                  </div>
+                  <div class="font-serifEditorial text-3xl sm:text-4xl font-bold text-terracotta leading-none">
+                    R$ ${todayDeal.promoPrice},00
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="buyKitDirectly('${todayKit.id}')"
+                    class="bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-cardSoft transition active:scale-95"
+                  >
+                    Aproveitar Oferta de Hoje →
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleWeeklySchedule()"
+                    class="bg-cream hover:bg-bronze/10 text-charcoal border border-bronze/30 text-xs font-semibold px-3.5 py-2.5 rounded-full transition"
+                  >
+                    ${showWeeklySchedule ? "Ocultar Semana ▲" : "Ver Semana ▼"}
+                  </button>
+                </div>
+              </div>
+            </div>
+            ${scheduleListHTML}
+          </div>
+        `;
+      }
+
+      // 2. Grade de Kits Completos P + M + G
+      const kitsGrid = document.getElementById("grid-kits");
+      if (kitsGrid) {
+        kitsGrid.innerHTML = KITS_DATA.map((kit) => {
+          const isTodayDeal = kit.id === todayDeal.kitId;
+          const displayPrice = getEffectiveKitPrice(kit);
+          return `
+            <article class="group bg-creamCard gold-border-subtle rounded-3xl overflow-hidden shadow-cardSoft hover:shadow-editorial transition flex flex-col">
+              <button
+                type="button"
+                onclick="openProductModal('${kit.id}')"
+                class="text-left focus:outline-none flex-1 flex flex-col"
+              >
+                <div class="aspect-[16/10] w-full overflow-hidden relative border-b border-bronze/15">
+                  ${renderProductMedia(kit)}
+                  ${
+                    isTodayDeal
+                      ? `<span class="absolute top-3 left-3 bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Desconto de Hoje</span>`
+                      : `<span class="absolute top-3 left-3 bg-creamCard/95 text-charcoal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-bronze/25">Kit P + M + G</span>`
+                  }
+                </div>
+                <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-bronze">${kit.groupLabel}</div>
+                  <h3 class="font-serifEditorial text-2xl font-bold text-charcoal mt-0.5 group-hover:text-terracotta transition">
+                    ${kit.name}
+                  </h3>
+                  <p class="text-xs text-charcoal/75 mt-1.5 line-clamp-2 flex-1">
+                    ${kit.tagline}
+                  </p>
+                </div>
+              </button>
+
+              <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-bronze/15 flex items-center justify-between gap-2">
+                <div>
+                  ${
+                    isTodayDeal
+                      ? `<div class="text-[10px] text-charcoal/55 line-through">R$ 65,00</div>`
+                      : `<div class="text-[10px] text-charcoal/60">Combo 3 tamanhos</div>`
+                  }
+                  <div class="font-serifEditorial text-2xl font-bold text-terracotta">
+                    R$ ${displayPrice},00
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="openProductModal('${kit.id}')"
+                    class="px-3 py-2 rounded-full text-xs font-semibold border border-bronze/30 bg-cream hover:bg-bronze/10 text-charcoal transition"
+                  >
+                    Itens
+                  </button>
+                  <button
+                    type="button"
+                    onclick="buyKitDirectly('${kit.id}')"
+                    class="px-3.5 py-2 rounded-full text-xs font-semibold bg-terracotta hover:bg-terracottaDark text-white shadow-xs transition active:scale-95"
+                  >
+                    Comprar Kit →
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // 3. Vitrine Única de Sabonetes Artesanais (Escolha do Sabor + Gramas)
+      const sabonetesGrid = document.getElementById("grid-sabonetes-geral");
+      if (sabonetesGrid) {
+        sabonetesGrid.innerHTML = PRODUCTS.filter((p) => p.category === "SABONETE")
+          .map((product) => {
+            const hasVarieties = Array.isArray(product.customOptions) && product.customOptions.length > 0;
+            return `
+              <article
+                onclick="openProductModal('${product.id}')"
+                class="group cursor-pointer bg-creamCard gold-border-subtle rounded-3xl overflow-hidden shadow-cardSoft hover:shadow-editorial transition flex flex-col"
+              >
+                <div class="aspect-[16/10] w-full overflow-hidden relative border-b border-bronze/15">
+                  ${renderProductMedia(product)}
+                  ${
+                    hasVarieties
+                      ? `<span class="absolute top-3 left-3 bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Personalizável</span>`
+                      : `<span class="absolute top-3 left-3 bg-creamCard/95 text-charcoal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-bronze/25">45g · 90g · 120g</span>`
+                  }
+                </div>
+
+                <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-bronze">
+                    ${product.groupLabel}
+                  </div>
+                  <h3 class="font-serifEditorial text-2xl font-bold text-charcoal mt-0.5 group-hover:text-terracotta transition">
+                    ${product.name}
+                  </h3>
+                  <p class="text-xs text-charcoal/75 mt-1.5 line-clamp-2 flex-1">
+                    ${product.tagline}
+                  </p>
+
+                  <div class="mt-4 pt-3 border-t border-bronze/15 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] uppercase tracking-wider text-charcoal/60 block">A partir de</span>
+                      <span class="font-serifEditorial text-xl font-bold text-terracotta">R$ 12,00</span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 bg-terracotta/10 group-hover:bg-terracotta text-terracottaDark group-hover:text-white text-xs font-semibold px-3.5 py-2 rounded-full transition">
+                      Escolher gramas →
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    // Estado da aplicação
+    let currentPage = 0;
+    const totalPages = 2;
+    let cart = [];
+    let selectedModalSize = "P";
+    let selectedModalOption = null;
+    let selectedModalExfoliation = "Sem esfoliação";
+    let selectedModalQuantity = 1;
+    let deliveryMode = "Retirada";
+    let showWeeklySchedule = false;
+
+    // =========================================================================
+    // MODAL DE DETALHES E FÓRMULA DO PRODUTO SELECIONADO
+    // =========================================================================
+    function openProductModal(productId) {
+      const product = findCatalogItemById(productId);
+      if (!product) return;
+
+      selectedModalSize = product.defaultSize;
+      selectedModalOption = Array.isArray(product.customOptions) && product.customOptions.length > 0
+        ? product.customOptions[0]
+        : null;
+      selectedModalExfoliation = "Sem esfoliação";
+      selectedModalQuantity = 1;
+
+      const modal = document.getElementById("product-modal");
+      const content = document.getElementById("product-modal-content");
+      if (!modal || !content) return;
+
+      const optionPrefix = product.optionPrefix || "";
+      const optionSectionTitle = product.optionLabel || "Escolha a Variedade (obrigatório)";
+      const optionSelectorHTML = Array.isArray(product.customOptions) && product.customOptions.length > 0
+        ? `
+          <div class="pt-2 border-t border-bronze/20">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-2">
+              ${optionSectionTitle}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${product.customOptions
+                .map(
+                  (opt) => `
+                    <button
+                      type="button"
+                      data-option-choice="${opt}"
+                      onclick="selectModalOption('${opt}')"
+                      class="modal-option-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition"
+                    >
+                      ${optionPrefix}${opt}
+                    </button>
+                  `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+        : "";
+
+      const exfoliationSelectorHTML =
+        product.category === "SABONETE" && product.id !== "esfoliacao-natural"
+          ? `
+            <div class="pt-2 border-t border-bronze/20">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bronze">
+                  Esfoliação Opcional (adicione ao seu sabonete)
+                </span>
+                <span id="modal-bucha-rule-hint" class="text-[10px] text-charcoal/65">
+                  Bucha vegetal somente nos tamanhos M (90g) e G (120g)
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${OPTIONAL_EXFOLIATION_LIST.map(
+                  (exf) => `
+                    <button
+                      type="button"
+                      data-exf-choice="${exf}"
+                      onclick="selectModalExfoliation('${exf}')"
+                      class="modal-exf-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition"
+                    >
+                      ${exf}${exf === "Bucha vegetal" ? " (M/G)" : ""}
+                    </button>
+                  `
+                ).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+      content.innerHTML = `
+        <div class="md:col-span-5 bg-creamCard p-5 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-bronze/20">
+          <div class="w-full max-w-[230px] aspect-[4/3] rounded-2xl overflow-hidden border border-bronze/25 shadow-md mb-3">
+            ${renderProductMedia(product, true)}
+          </div>
+          <span class="text-center text-xs text-bronze font-medium px-2">
+            ${product.visualBadge}
+          </span>
+        </div>
+
+        <div class="md:col-span-7 p-6 sm:p-7 pt-12 md:pt-7 space-y-4">
+          <div>
+            <span class="inline-block text-[11px] uppercase tracking-widest font-bold text-terracotta bg-terracotta/10 px-3 py-0.5 rounded-full">
+              ${product.groupLabel}
+            </span>
+            <h3 id="modal-product-title" class="font-serifEditorial text-3xl font-bold text-charcoal mt-1.5">
+              ${product.name}
+            </h3>
+            <p class="text-xs sm:text-sm text-charcoal/75 mt-1">${product.tagline}</p>
+          </div>
+
+          <div class="bg-creamCard rounded-2xl p-3.5 border border-bronze/20">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-bronze">Essência & Fragrância</div>
+            <div class="text-xs sm:text-sm text-charcoal font-medium mt-0.5">${product.fragrance}</div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-bronze mb-1.5">
+              ${product.category === "KIT" ? "Itens Inclusos no Kit" : "Fórmula & Composição Artesanal"}
+            </div>
+            <ul class="space-y-1 text-xs sm:text-sm text-charcoal/85">
+              ${product.formula
+                .map(
+                  (item) =>
+                    `<li class="flex items-start gap-2"><span class="text-terracotta font-bold">•</span><span>${item}</span></li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sage mb-1.5">
+              Benefícios na Pele
+            </div>
+            <ul class="space-y-1 text-xs text-charcoal/80">
+              ${product.benefits
+                .map(
+                  (b) =>
+                    `<li class="flex items-start gap-2"><span class="text-sage font-bold">✓</span><span>${b}</span></li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+
+          <!-- Escolha de tamanho -->
+          <div class="pt-2 border-t border-bronze/20">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-bronze mb-2">
+              ${product.category === "KIT" ? "Formato do Kit" : "Escolha quantas gramas você quer"}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${product.allowedSizes
+                .map((sizeCode) => {
+                  const s = SIZE_PRICING[sizeCode];
+                  const displayPrice = product.category === "KIT" && product.customPrice ? product.customPrice : s.price;
+                  return `
+                    <button
+                      type="button"
+                      data-size-choice="${sizeCode}"
+                      onclick="selectModalSize('${sizeCode}', '${product.id}')"
+                      class="modal-size-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition"
+                    >
+                      ${s.label} — R$ ${displayPrice},00
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+            <p id="modal-pricing-hint" class="text-[11px] text-terracotta font-medium mt-1.5"></p>
+          </div>
+
+          ${optionSelectorHTML}
+
+          ${exfoliationSelectorHTML}
+
+          <!-- Seletor de Quantidade e Botão Adicionar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="inline-flex items-center border border-bronze/35 rounded-full bg-creamCard">
+              <button
+                type="button"
+                onclick="changeModalQuantity(-1)"
+                class="px-3.5 py-2 text-sm font-bold text-charcoal hover:text-terracotta"
+                aria-label="Diminuir quantidade"
+              >
+                −
+              </button>
+              <span id="modal-qty-value" class="px-3 text-sm font-bold text-charcoal">1</span>
+              <button
+                type="button"
+                onclick="changeModalQuantity(1)"
+                class="px-3.5 py-2 text-sm font-bold text-charcoal hover:text-terracotta"
+                aria-label="Aumentar quantidade"
+              >
+                +
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="addSelectedProductToCart('${product.id}')"
+              class="flex-1 sm:flex-initial bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-cardSoft transition active:scale-95"
+            >
+              Adicionar ao Pedido
+            </button>
+          </div>
+        </div>
+      `;
+
+      updateModalSizeButtons();
+      updateModalOptionButtons();
+      updateModalExfoliationButtons();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("product-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function selectModalOption(optionName) {
+      if (optionName === "Bucha vegetal" && selectedModalSize === "P") {
+        selectedModalSize = "M";
+        updateModalSizeButtons();
+      }
+      selectedModalOption = optionName;
+      updateModalOptionButtons();
+    }
+
+    function updateModalOptionButtons() {
+      document.querySelectorAll(".modal-option-btn").forEach((btn) => {
+        const opt = btn.getAttribute("data-option-choice");
+        const isBuchaDisabled = opt === "Bucha vegetal" && selectedModalSize === "P";
+        btn.disabled = isBuchaDisabled;
+        if (isBuchaDisabled) {
+          btn.classList.remove("bg-terracotta", "text-white", "border-terracotta", "bg-creamCard", "text-charcoal", "border-bronze/30");
+          btn.classList.add("bg-charcoal/5", "text-charcoal/35", "border-bronze/15", "cursor-not-allowed");
+        } else if (opt === selectedModalOption) {
+          btn.classList.remove("bg-charcoal/5", "text-charcoal/35", "border-bronze/15", "cursor-not-allowed", "bg-creamCard", "text-charcoal", "border-bronze/30");
+          btn.classList.add("bg-terracotta", "text-white", "border-terracotta");
+        } else {
+          btn.classList.remove("bg-charcoal/5", "text-charcoal/35", "border-bronze/15", "cursor-not-allowed", "bg-terracotta", "text-white", "border-terracotta");
+          btn.classList.add("bg-creamCard", "text-charcoal", "border-bronze/30");
+        }
+      });
+    }
+
+    function selectModalExfoliation(exfName) {
+      if (exfName === "Bucha vegetal" && selectedModalSize === "P") {
+        return;
+      }
+      selectedModalExfoliation = exfName;
+      updateModalExfoliationButtons();
+    }
+
+    function updateModalExfoliationButtons() {
+      document.querySelectorAll(".modal-exf-btn").forEach((btn) => {
+        const exf = btn.getAttribute("data-exf-choice");
+        const isDisabled = exf === "Bucha vegetal" && selectedModalSize === "P";
+        btn.disabled = isDisabled;
+        if (isDisabled) {
+          btn.classList.remove("bg-terracotta", "text-white", "border-terracotta", "bg-creamCard", "text-charcoal", "border-bronze/30");
+          btn.classList.add("bg-charcoal/5", "text-charcoal/35", "border-bronze/15", "cursor-not-allowed");
+        } else if (exf === selectedModalExfoliation) {
+          btn.classList.remove("bg-charcoal/5", "text-charcoal/35", "border-bronze/15", "cursor-not-allowed", "bg-creamCard", "text-charcoal", "border-bronze/30");
+          btn.classList.add("bg-terracotta", "text-white", "border-terracotta");
+        } else {
+          btn.classList.remove("bg-charcoal/5", "text-charcoal/35", "border-bronze/15", "cursor-not-allowed", "bg-terracotta", "text-white", "border-terracotta");
+          btn.classList.add("bg-creamCard", "text-charcoal", "border-bronze/30");
+        }
+      });
+
+      const ruleHint = document.getElementById("modal-bucha-rule-hint");
+      if (ruleHint) {
+        ruleHint.textContent =
+          selectedModalSize === "P"
+            ? "Bucha vegetal indisponível no P (escolha M ou G para liberar)"
+            : "Bucha vegetal liberada para M (90g) e G (120g)";
+      }
+    }
+
+    function selectModalSize(sizeCode) {
+      selectedModalSize = sizeCode;
+      if (sizeCode === "P") {
+        if (selectedModalExfoliation === "Bucha vegetal") {
+          selectedModalExfoliation = "Sem esfoliação";
+        }
+        if (selectedModalOption === "Bucha vegetal") {
+          selectedModalOption = "Aveia";
+        }
+      }
+      updateModalSizeButtons();
+      updateModalOptionButtons();
+      updateModalExfoliationButtons();
+    }
+
+    function updateModalSizeButtons() {
+      document.querySelectorAll(".modal-size-btn").forEach((btn) => {
+        const code = btn.getAttribute("data-size-choice");
+        if (code === selectedModalSize) {
+          btn.classList.add("bg-terracotta", "text-white", "border-terracotta");
+          btn.classList.remove("bg-creamCard", "text-charcoal", "border-bronze/30");
+        } else {
+          btn.classList.remove("bg-terracotta", "text-white", "border-terracotta");
+          btn.classList.add("bg-creamCard", "text-charcoal", "border-bronze/30");
+        }
+      });
+
+      const hintEl = document.getElementById("modal-pricing-hint");
+      if (hintEl) {
+        if (selectedModalSize === "P") {
+          hintEl.textContent = "Desconto progressivo no 45g (P): 10+ un. por R$ 10,00 cada · 25+ un. por R$ 7,00 cada.";
+        } else if (selectedModalSize === "M") {
+          hintEl.textContent = "Tamanho M (90g): barra ideal para o banho diário.";
+        } else if (selectedModalSize === "G") {
+          hintEl.textContent = "Tamanho G (120g): formato anatômico massageador com esferas em relevo.";
+        } else {
+          hintEl.textContent = "";
+        }
+      }
+    }
+
+    function changeModalQuantity(delta) {
+      selectedModalQuantity = Math.max(1, selectedModalQuantity + delta);
+      const qtyEl = document.getElementById("modal-qty-value");
+      if (qtyEl) qtyEl.textContent = String(selectedModalQuantity);
+    }
+
+    // =========================================================================
+    // CARRINHO, CÁLCULO DE FAIXAS DE PREÇO E ENVIO AO WHATSAPP OFICIAL
+    // =========================================================================
+    function addSelectedProductToCart(productId) {
+      const product = findCatalogItemById(productId);
+      if (!product) return;
+
+      const hasOption = Array.isArray(product.customOptions) && product.customOptions.length > 0 && selectedModalOption;
+      const optionPrefix = product.optionPrefix || "";
+      const optionLabelFormatted = hasOption ? `${optionPrefix}${selectedModalOption}` : null;
+
+      const hasExfoliation =
+        product.category === "SABONETE" &&
+        product.id !== "esfoliacao-natural" &&
+        selectedModalExfoliation &&
+        selectedModalExfoliation !== "Sem esfoliação";
+      const exfLabelFormatted = hasExfoliation ? `Esfoliação: ${selectedModalExfoliation}` : null;
+
+      const subtitleParts = [optionLabelFormatted, exfLabelFormatted].filter(Boolean);
+      const combinedSubtitle = subtitleParts.length > 0 ? subtitleParts.join(" · ") : null;
+
+      const optionSuffix = hasOption ? `__${selectedModalOption}` : "";
+      const exfSuffix = hasExfoliation ? `__EXF_${selectedModalExfoliation}` : "";
+      const key = `${productId}__${selectedModalSize}${optionSuffix}${exfSuffix}`;
+      const existing = cart.find((item) => item.key === key);
+      if (existing) {
+        existing.quantity += selectedModalQuantity;
+      } else {
+        cart.push({
+          key,
+          productId,
+          sizeCode: selectedModalSize,
+          quantity: selectedModalQuantity,
+          unitPriceOverride: product.customPrice || null,
+          customSubtitle: combinedSubtitle
+        });
+      }
+
+      updateOrderSummaryUI();
+      closeProductModal();
+      openOrderDrawer();
+    }
+
+    function updateCartItemQuantity(key, delta) {
+      const item = cart.find((entry) => entry.key === key);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter((entry) => entry.key !== key);
+      }
+      updateOrderSummaryUI();
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode === "Entrega" ? "Entrega" : "Retirada";
+      updateDeliveryUI();
+      updateOrderSummaryUI();
+    }
+
+    function updateDeliveryUI() {
+      const btnRetirada = document.getElementById("delivery-btn-retirada");
+      const btnEntrega = document.getElementById("delivery-btn-entrega");
+      const addressWrap = document.getElementById("customer-address-wrap");
+
+      if (btnRetirada && btnEntrega) {
+        if (deliveryMode === "Retirada") {
+          btnRetirada.className = "py-1.5 px-3 rounded-xl text-xs font-semibold border border-terracotta bg-terracotta text-white transition";
+          btnEntrega.className = "py-1.5 px-3 rounded-xl text-xs font-semibold border border-bronze/30 bg-cream text-charcoal hover:bg-bronze/10 transition";
+        } else {
+          btnEntrega.className = "py-1.5 px-3 rounded-xl text-xs font-semibold border border-terracotta bg-terracotta text-white transition";
+          btnRetirada.className = "py-1.5 px-3 rounded-xl text-xs font-semibold border border-bronze/30 bg-cream text-charcoal hover:bg-bronze/10 transition";
+        }
+      }
+
+      if (addressWrap) {
+        if (deliveryMode === "Entrega") {
+          addressWrap.classList.remove("hidden");
+        } else {
+          addressWrap.classList.add("hidden");
+        }
+      }
+    }
+
+    function getLinhaPUnitPrice(totalLinhaPUnits) {
+      if (totalLinhaPUnits >= 25) return 7;
+      if (totalLinhaPUnits >= 10) return 10;
+      return 12;
+    }
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function updateOrderSummaryUI() {
+      const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const badge = document.getElementById("cart-badge");
+      if (badge) badge.textContent = String(totalItemsCount);
+
+      const totalLinhaPUnits = cart
+        .filter((item) => item.sizeCode === "P")
+        .reduce((acc, item) => acc + item.quantity, 0);
+
+      const linhaPUnitPrice = getLinhaPUnitPrice(totalLinhaPUnits);
+
+      const discountNote = document.getElementById("linha-p-discount-note");
+      if (discountNote) {
+        if (totalLinhaPUnits >= 25) {
+          discountNote.classList.remove("hidden");
+          discountNote.textContent = `Faixa atacado aplicada (${totalLinhaPUnits} un. da Linha P): R$ 7,00 por unidade!`;
+        } else if (totalLinhaPUnits >= 10) {
+          discountNote.classList.remove("hidden");
+          discountNote.textContent = `Desconto aplicado (${totalLinhaPUnits} un. da Linha P): R$ 10,00 por unidade! (25+ un. sai a R$ 7,00)`;
+        } else if (totalLinhaPUnits > 0) {
+          discountNote.classList.remove("hidden");
+          discountNote.textContent = `Linha P (${totalLinhaPUnits} un.): R$ 12,00 cada. Adicione ${10 - totalLinhaPUnits} un. para pagar R$ 10,00 cada!`;
+        } else {
+          discountNote.classList.add("hidden");
+        }
+      }
+
+      const listContainer = document.getElementById("order-items-list");
+      let subtotal = 0;
+      const linesForMessage = [];
+
+      if (cart.length === 0) {
+        if (listContainer) {
+          listContainer.innerHTML = `
+            <div class="text-center py-10 px-4 bg-creamCard rounded-3xl border border-bronze/20">
+              <p class="font-serifEditorial text-xl font-bold text-charcoal">Seu pedido está vazio</p>
+              <p class="text-xs text-charcoal/70 mt-1">
+                Clique em qualquer sabonete do catálogo ou em "Faça um com seu jeitinho" para adicionar ao pedido.
+              </p>
+            </div>
+          `;
+        }
+      } else if (listContainer) {
+        listContainer.innerHTML = cart
+          .map((item) => {
+            const product = findCatalogItemById(item.productId);
+            if (!product) return "";
+            const sizeObj = SIZE_PRICING[item.sizeCode];
+            const unitPrice =
+              item.sizeCode === "P"
+                ? linhaPUnitPrice
+                : item.unitPriceOverride || product.customPrice || sizeObj.price;
+            const itemTotal = unitPrice * item.quantity;
+            subtotal += itemTotal;
+
+            const customDetailSuffix = item.customSubtitle ? ` [${item.customSubtitle}]` : "";
+            linesForMessage.push(
+              `• ${item.quantity}x ${product.name}${customDetailSuffix} (${sizeObj.label}) — ${formatBRL(unitPrice)} un. = ${formatBRL(itemTotal)}`
+            );
+
+            return `
+              <div class="bg-creamCard rounded-2xl p-3 border border-bronze/25 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-xs sm:text-sm text-charcoal">${product.name}</div>
+                  ${item.customSubtitle ? `<div class="text-[11px] text-bronze font-medium mt-0.5">${item.customSubtitle}</div>` : ""}
+                  <div class="text-[11px] text-charcoal/70">${sizeObj.label} · ${formatBRL(unitPrice)} un.</div>
+                  <div class="text-xs font-bold text-terracotta mt-0.5">${formatBRL(itemTotal)}</div>
+                </div>
+                <div class="inline-flex items-center border border-bronze/30 rounded-full bg-cream">
+                  <button
+                    type="button"
+                    onclick="updateCartItemQuantity('${item.key}', -1)"
+                    class="px-2.5 py-1 text-xs font-bold text-charcoal hover:text-terracotta"
+                  >
+                    −
+                  </button>
+                  <span class="px-2 text-xs font-bold">${item.quantity}</span>
+                  <button
+                    type="button"
+                    onclick="updateCartItemQuantity('${item.key}', 1)"
+                    class="px-2.5 py-1 text-xs font-bold text-charcoal hover:text-terracotta"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const totalEl = document.getElementById("order-total-value");
+      if (totalEl) totalEl.textContent = formatBRL(subtotal);
+
+      const customerNameInput = document.getElementById("customer-name-input");
+      const customerAddressInput = document.getElementById("customer-address-input");
+      const customerName = customerNameInput ? customerNameInput.value.trim() : "";
+      const customerAddress = customerAddressInput ? customerAddressInput.value.trim() : "";
+
+      const msgBox = document.getElementById("whatsapp-message-preview");
+      if (msgBox) {
+        if (linesForMessage.length === 0) {
+          msgBox.value = `Olá, MO Saboaria! (${STORE_WHATSAPP.display}) Gostaria de fazer um pedido pelo catálogo.`;
+        } else {
+          const customerHeader = customerName ? `Cliente: ${customerName}\n` : "";
+          const deliveryLine =
+            deliveryMode === "Entrega"
+              ? `Recebimento: Entrega${customerAddress ? ` (${customerAddress})` : ""}`
+              : "Recebimento: Retirada";
+
+          msgBox.value =
+            `Olá, MO Saboaria! (${STORE_WHATSAPP.display}) Gostaria de fazer o seguinte pedido:\n\n` +
+            customerHeader +
+            `${deliveryLine}\n\n` +
+            linesForMessage.join("\n") +
+            `\n\nTotal estimado: ${formatBRL(subtotal)}`;
+        }
+      }
+    }
+
+    function showWhatsappStatusNote(message) {
+      const noteEl = document.getElementById("whatsapp-status-note");
+      if (!noteEl) return;
+      noteEl.textContent = message;
+      noteEl.classList.remove("hidden");
+      setTimeout(() => {
+        noteEl.classList.add("hidden");
+      }, 4500);
+    }
+
+    function sendOrderToWhatsapp() {
+      const msgBox = document.getElementById("whatsapp-message-preview");
+      const text = msgBox ? msgBox.value.trim() : "";
+
+      if (cart.length === 0) {
+        showWhatsappStatusNote("Adicione pelo menos um sabonete antes de enviar o pedido.");
+        return;
+      }
+
+      const encodedText = encodeURIComponent(text);
+      const waUrl = `${STORE_WHATSAPP.baseUrl}?text=${encodedText}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showWhatsappStatusNote(`Abrindo WhatsApp da MO Saboaria (${STORE_WHATSAPP.display})...`);
+    }
+
+    function openOrderDrawer() {
+      const drawer = document.getElementById("order-drawer");
+      if (drawer) {
+        drawer.classList.remove("hidden");
+        drawer.classList.add("flex");
+      }
+    }
+
+    function closeOrderDrawer() {
+      const drawer = document.getElementById("order-drawer");
+      if (drawer) {
+        drawer.classList.add("hidden");
+        drawer.classList.remove("flex");
+      }
+    }
+
+    function copyOrderMessage() {
+      const msgBox = document.getElementById("whatsapp-message-preview");
+      if (!msgBox) return;
+      msgBox.select();
+      msgBox.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showWhatsappStatusNote(`Mensagem copiada! Cole no WhatsApp ${STORE_WHATSAPP.display}.`);
+      } catch (err) {
+        showWhatsappStatusNote(`Não foi possível copiar automaticamente. Envie diretamente para ${STORE_WHATSAPP.display}.`);
+      }
+    }
+
+    // =========================================================================
+    // LÓGICA DA JANELA DE PERSONALIZAÇÃO: "FAÇA UM COM SEU JEITINHO"
+    // =========================================================================
+    const BUILDER_INGREDIENTS = Object.freeze({
+      favoritos: ["Maracujá", '"Melancia" (Essência Perfume)', "Anil + Sal Grosso", "Camomila + Alecrim", "Pitaya"],
+      argilas: ["Argila Branca", "Argila Rosa", "Argila Preta", "Argila Verde", "Dolomita"],
+      ervas: ["Camomila", "Alecrim"],
+      esfoliacao: ["Bucha vegetal", "Aveia", "Fubá", "Açafrão", "Mel"]
+    });
+
+    let builderState = {
+      sizeCode: "P",
+      favoritos: [],
+      argilas: [],
+      ervas: [],
+      esfoliacao: [],
+      quantity: 1
+    };
+
+    function openCustomBuilderModal() {
+      const modal = document.getElementById("custom-builder-modal");
+      if (!modal) return;
+      renderBuilderChips();
+      updateBuilderSizeUI();
+      updateBuilderPreview();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCustomBuilderModal() {
+      const modal = document.getElementById("custom-builder-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function setBuilderSize(sizeCode) {
+      if (!SIZE_PRICING[sizeCode]) return;
+      builderState.sizeCode = sizeCode;
+
+      if (sizeCode === "P") {
+        builderState.esfoliacao = builderState.esfoliacao.filter((item) => item !== "Bucha vegetal");
+      }
+
+      updateBuilderSizeUI();
+      renderBuilderChips();
+      updateBuilderPreview();
+    }
+
+    function updateBuilderSizeUI() {
+      document.querySelectorAll(".builder-size-btn").forEach((btn) => {
+        const code = btn.getAttribute("data-builder-size");
+        if (code === builderState.sizeCode) {
+          btn.className = "builder-size-btn p-3 rounded-2xl border border-terracotta bg-terracotta text-white text-left shadow-xs transition";
+        } else {
+          btn.className = "builder-size-btn p-3 rounded-2xl border border-bronze/30 bg-creamCard text-charcoal hover:bg-bronze/10 text-left transition";
+        }
+      });
+
+      const hintEl = document.getElementById("builder-bucha-hint");
+      if (hintEl) {
+        hintEl.textContent =
+          builderState.sizeCode === "P"
+            ? "Bucha vegetal bloqueada no P (selecione M ou G para liberar)"
+            : "Bucha vegetal liberada para este tamanho!";
+      }
+    }
+
+    function toggleBuilderIngredient(group, value) {
+      if (group === "esfoliacao" && value === "Bucha vegetal" && builderState.sizeCode === "P") {
+        return;
+      }
+      const list = builderState[group];
+      if (!Array.isArray(list)) return;
+      const idx = list.indexOf(value);
+      if (idx === -1) {
+        list.push(value);
+      } else {
+        list.splice(idx, 1);
+      }
+      renderBuilderChips();
+      updateBuilderPreview();
+    }
+
+    function renderBuilderChips() {
+      const renderGroup = (containerId, groupKey, items) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = items
+          .map((item) => {
+            const isSelected = builderState[groupKey].includes(item);
+            const isDisabled = groupKey === "esfoliacao" && item === "Bucha vegetal" && builderState.sizeCode === "P";
+            const escapedItem = item.replace(/"/g, "&quot;");
+
+            let btnClasses = "px-3 py-1.5 rounded-full text-xs font-semibold border transition ";
+            if (isDisabled) {
+              btnClasses += "border-bronze/15 bg-charcoal/5 text-charcoal/35 cursor-not-allowed";
+            } else if (isSelected) {
+              btnClasses += "border-terracotta bg-terracotta text-white shadow-xs";
+            } else {
+              btnClasses += "border-bronze/30 bg-creamCard text-charcoal hover:bg-bronze/10";
+            }
+
+            return `
+              <button
+                type="button"
+                ${isDisabled ? "disabled" : ""}
+                onclick='toggleBuilderIngredient("${groupKey}", ${JSON.stringify(item)})'
+                class="${btnClasses}"
+              >
+                ${isSelected ? "✓ " : ""}${escapedItem}${item === "Bucha vegetal" ? " (M/G)" : ""}
+              </button>
+            `;
+          })
+          .join("");
+      };
+
+      renderGroup("builder-favoritos-chips", "favoritos", BUILDER_INGREDIENTS.favoritos);
+      renderGroup("builder-argilas-chips", "argilas", BUILDER_INGREDIENTS.argilas);
+      renderGroup("builder-ervas-chips", "ervas", BUILDER_INGREDIENTS.ervas);
+      renderGroup("builder-esfoliacao-chips", "esfoliacao", BUILDER_INGREDIENTS.esfoliacao);
+    }
+
+    function changeBuilderQuantity(delta) {
+      builderState.quantity = Math.max(1, builderState.quantity + delta);
+      const qtyEl = document.getElementById("builder-qty-value");
+      if (qtyEl) qtyEl.textContent = String(builderState.quantity);
+    }
+
+    function getBuilderSelectedIngredientsList() {
+      return [
+        ...builderState.favoritos,
+        ...builderState.argilas,
+        ...builderState.ervas,
+        ...builderState.esfoliacao
+      ];
+    }
+
+    function updateBuilderPreview() {
+      const sizeObj = SIZE_PRICING[builderState.sizeCode] || SIZE_PRICING.P;
+      const selected = getBuilderSelectedIngredientsList();
+      const noteInput = document.getElementById("builder-custom-note");
+      const customNote = noteInput ? noteInput.value.trim() : "";
+
+      const summaryEl = document.getElementById("builder-summary-text");
+      const priceEl = document.getElementById("builder-unit-price");
+
+      const parts = selected.length > 0 ? selected.join(" + ") : "Escolha ao menos 1 ativo ou fragrância";
+      const noteSuffix = customNote ? ` · Obs.: ${customNote}` : "";
+
+      if (summaryEl) {
+        summaryEl.textContent = `${sizeObj.label}: ${parts}${noteSuffix}`;
+      }
+      if (priceEl) {
+        priceEl.innerHTML = `${formatBRL(sizeObj.price)} <span class="text-xs font-sans font-normal text-charcoal/65">un.</span>`;
+      }
+    }
+
+    function addCustomSoapToCart() {
+      const selected = getBuilderSelectedIngredientsList();
+      const noteInput = document.getElementById("builder-custom-note");
+      const customNote = noteInput ? noteInput.value.trim() : "";
+
+      const ingredientsLabel =
+        selected.length > 0 ? selected.join(" + ") : "Personalizado sob consulta";
+      const fullSubtitle = customNote
+        ? `${ingredientsLabel} (${customNote})`
+        : ingredientsLabel;
+
+      const customProductId = `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const sizeObj = SIZE_PRICING[builderState.sizeCode] || SIZE_PRICING.P;
+
+      PRODUCTS.push({
+        id: customProductId,
+        name: "Sabonete Com Seu Jeitinho",
+        groupLabel: "Personalizado",
+        category: "personalizado",
+        allowedSizes: [builderState.sizeCode],
+        defaultSize: builderState.sizeCode,
+        tagline: fullSubtitle,
+        fragrance: fullSubtitle,
+        visualBadge: "Feito com seu jeitinho",
+        swatchGradient: "linear-gradient(135deg, #C85A32 0%, #E4A24E 55%, #6F836A 100%)",
+        formula: [fullSubtitle],
+        benefits: ["Criado sob encomenda na MO Saboaria"]
+      });
+
+      const itemKey = `${customProductId}__${sizeObj.code}`;
+      cart.push({
+        key: itemKey,
+        productId: customProductId,
+        sizeCode: sizeObj.code,
+        quantity: builderState.quantity,
+        customSubtitle: fullSubtitle
+      });
+
+      builderState.quantity = 1;
+      const qtyEl = document.getElementById("builder-qty-value");
+      if (qtyEl) qtyEl.textContent = "1";
+
+      updateOrderSummaryUI();
+      closeCustomBuilderModal();
+      openOrderDrawer();
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE PÁGINAS DO CATÁLOGO (ARRASTE + BOTÕES + PONTOS)
+    // =========================================================================
+    function goToPage(pageIndex) {
+      const clamped = Math.max(0, Math.min(totalPages - 1, pageIndex));
+      currentPage = clamped;
+
+      const track = document.getElementById("catalog-track");
+      if (track) {
+        track.style.transform = `translateX(-${currentPage * 100}%)`;
+      }
+      updateNavigationUI();
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages - 1) {
+        goToPage(currentPage + 1);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        goToPage(currentPage - 1);
+      }
+    }
+
+    function updateNavigationUI() {
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        const idx = Number(pill.getAttribute("data-nav-btn"));
+        if (idx === currentPage) {
+          pill.classList.add("bg-terracotta", "text-white", "shadow-xs");
+          pill.classList.remove("text-charcoal/80", "hover:bg-bronze/10");
+        } else {
+          pill.classList.remove("bg-terracotta", "text-white", "shadow-xs");
+          pill.classList.add("text-charcoal/80", "hover:bg-bronze/10");
+        }
+      });
+
+      document.querySelectorAll(".page-dot").forEach((dot) => {
+        const idx = Number(dot.getAttribute("data-dot"));
+        if (idx === currentPage) {
+          dot.classList.add("w-8", "bg-terracotta");
+          dot.classList.remove("w-2.5", "bg-bronze/35");
+        } else {
+          dot.classList.remove("w-8", "bg-terracotta");
+          dot.classList.add("w-2.5", "bg-bronze/35");
+        }
+      });
+
+      const indicatorText = document.getElementById("page-indicator-text");
+      if (indicatorText) {
+        indicatorText.textContent = `Página ${currentPage + 1} de ${totalPages}`;
+      }
+
+      const btnPrev = document.getElementById("btn-prev-desktop");
+      const btnNext = document.getElementById("btn-next-desktop");
+      if (btnPrev) btnPrev.disabled = currentPage === 0;
+      if (btnNext) btnNext.disabled = currentPage === totalPages - 1;
+    }
+
+    function setupSwipeGesture() {
+      const viewport = document.getElementById("catalog-viewport");
+      const track = document.getElementById("catalog-track");
+      if (!viewport || !track) return;
+
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let isDragging = false;
+      let isHorizontalDrag = null;
+
+      const onPointerDown = (clientX, clientY) => {
+        startX = clientX;
+        startY = clientY;
+        deltaX = 0;
+        isDragging = true;
+        isHorizontalDrag = null;
+        track.style.transition = "none";
+      };
+
+      const onPointerMove = (clientX, clientY, preventDefaultFn) => {
+        if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+
+        if (isHorizontalDrag === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          isHorizontalDrag = Math.abs(dx) > Math.abs(dy);
+        }
+
+        if (isHorizontalDrag) {
+          if (preventDefaultFn) preventDefaultFn();
+          deltaX = dx;
+          const width = viewport.offsetWidth || 1;
+          const offsetPercent = -(currentPage * 100) + (deltaX / width) * 100;
+          track.style.transform = `translateX(${offsetPercent}%)`;
+        }
+      };
+
+      const onPointerUp = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.style.transition = "transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)";
+
+        const threshold = Math.min(90, (viewport.offsetWidth || 300) * 0.18);
+        if (isHorizontalDrag && deltaX < -threshold && currentPage < totalPages - 1) {
+          goToPage(currentPage + 1);
+        } else if (isHorizontalDrag && deltaX > threshold && currentPage > 0) {
+          goToPage(currentPage - 1);
+        } else {
+          goToPage(currentPage);
+        }
+      };
+
+      viewport.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      viewport.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 1) {
+          onPointerMove(e.touches[0].clientX, e.touches[0].clientY, () => e.preventDefault());
+        }
+      }, { passive: false });
+
+      viewport.addEventListener("touchend", onPointerUp);
+
+      viewport.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        onPointerDown(e.clientX, e.clientY);
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        onPointerMove(e.clientX, e.clientY, null);
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (isDragging) onPointerUp();
+      });
+    }
+
+    // Fecha modais ao clicar fora do cartão ou pressionar Escape
+    document.addEventListener("click", (e) => {
+      const productModal = document.getElementById("product-modal");
+      const orderDrawer = document.getElementById("order-drawer");
+      const customBuilderModal = document.getElementById("custom-builder-modal");
+      if (productModal && e.target === productModal) {
+        closeProductModal();
+      }
+      if (orderDrawer && e.target === orderDrawer) {
+        closeOrderDrawer();
+      }
+      if (customBuilderModal && e.target === customBuilderModal) {
+        closeCustomBuilderModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProductModal();
+        closeOrderDrawer();
+        closeCustomBuilderModal();
+      } else if (e.key === "ArrowRight") {
+        nextPage();
+      } else if (e.key === "ArrowLeft") {
+        prevPage();
+      }
+    });
+
+    // Inicialização
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCatalogGrids();
+      setupSwipeGesture();
+      updateNavigationUI();
+      updateDeliveryUI();
+      updateOrderSummaryUI();
+    });
+  </script>
+</body>
+</html>
